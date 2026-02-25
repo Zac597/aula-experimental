@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Interativa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            transition: background-color 0.3s, color 0.3s;
+            padding: 20px;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid #fff;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #ff9800;
+            color: #fff;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #e68900;
+        }
+
+        /* Modo claro */
+        .light-mode {
+            background-color: #f2f2f2;
+            color: #1a1a1a;
+        }
+
+        .light-mode img {
+            border-color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <img src="https://github.com/Zac597.png" alt="Foto do Aluno">
+    <h1>Olá, eu sou [Nome do Aluno]!</h1>
+    <p>Essa é uma pequena apresentação minha. Estou aprendendo HTML, CSS e JS!</p>
+
+    <button id="toggleButton">Modo Claro/Escuro</button>
+    <button id="colorButton">Mudar Cor de Fundo</button>
+
+    <script>
+        const body = document.body;
+        const toggleButton = document.getElementById('toggleButton');
+        const colorButton = document.getElementById('colorButton');
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+        });
+
+        colorButton.addEventListener('click', () => {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            body.style.backgroundColor = randomColor;
+        });
+    </script>
+</body>
+</html>
